@@ -1,5 +1,6 @@
 *.aux
 main.pdf
+resume.pdf
 *.out
 *.log
 *.fls
