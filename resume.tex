@@ -18,16 +18,19 @@
 \usepackage[svgnames]{xcolor}            % Colors by their 'svgnames'
 \usepackage[a4paper,top=1.2cm,bottom=1.2cm,left=1.5cm,right=1.5cm]{geometry}
 \usepackage{url}
+\usepackage{ragged2e}
 \usepackage{enumitem}
-\setlist[itemize]{nosep, leftmargin=1.5em}
+\setlist[itemize]{nosep, leftmargin=1.35em, label=\textbullet}
 \usepackage{hyperref}
 \hypersetup{
     colorlinks=true,
-    linkcolor=blue,
-    filecolor=magenta,
-    urlcolor=cyan,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=black,
 }
 \urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
 
 \frenchspacing              % Better looking spacings after periods
 \pagestyle{empty}           % No pagenumbers/headers/footers
@@ -60,29 +63,30 @@
 		\textit{#1}}		       % Entry name (birth, address, etc.)
 		\hspace{1.5em} #2 \par}    % Entry value
 
-\newcommand{\SkillsEntry}[2]{      % Same as \PersonalEntry
-		\noindent\hangindent=2em\hangafter=0 % Indentation
-		\parbox{\spacebox}{        % Box to align text
-		\textit{#1}}			   % Entry name (birth, address, etc.)
-		\hspace{1.5em} #2 \par}    % Entry value
-
-\newcommand{\EducationEntry}[4]{
-		\noindent \textbf{#1} \hfill      % Study
-		\colorbox{Black}{%
-			\parbox{6em}{%
-			\hfill\color{White}#2}} \par  % Duration
-		\noindent \textit{#3} \par        % School
-		\noindent\hangindent=2em\hangafter=0 \small #4 % Description
-		\normalsize \par}
+\newcommand{\SkillsEntry}[2]{%
+    \noindent\makebox[2.55cm][l]{\textit{#1}}#2\par}
 
 
-\newcommand{\WorkEntry}[4]{
-    \noindent \textbf{#1} \hfill
-    \colorbox{Black}{\color{White}#2} \par
-    \noindent \textit{#3} \par
-    \noindent\hangindent=2em\hangafter=0 \small #4
-    \normalsize \par\vspace{0.15em}
+% Consistent entry layout: titles on the left, dates on the right.
+\newcommand{\EntryHeading}[2]{%
+    \noindent\textbf{#1}\hfill
+    {\small\textcolor{DimGray}{#2}}\par
 }
+\newcommand{\EducationEntry}[4]{%
+    \EntryHeading{#1}{#2}%
+    \noindent\textit{#3}\par
+    \if\relax\detokenize{#4}\relax\else
+        \noindent\small #4\normalsize\par
+    \fi
+    \vspace{0.25em}
+}
+\newcommand{\WorkEntry}[4]{%
+    \EntryHeading{#1}{#2}%
+    \noindent\textit{#3}\par
+    \noindent #4\par
+    \vspace{0.35em}
+}
+
 
 %%% Begin Document
 %%% ------------------------------------------------------------
@@ -93,6 +97,7 @@
 %		\includegraphics[width=0.15\textwidth]{photo}
 %\end{wrapfigure}
 
+\begin{center}
 \MyName{Jørn Bøni Hofstad}
 \ContactLine{
     +47 94121127 \quad
@@ -100,7 +105,8 @@
     \href{https://www.linkedin.com/in/joern-boeni-hofstad}{LinkedIn} \quad
     \href{https://github.com/jornbh/}{GitHub}
 }
-\vspace{0.5em}
+\end{center}
+\vspace{0.35em}
 
 
 %% Profile
