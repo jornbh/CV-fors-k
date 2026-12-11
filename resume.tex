@@ -16,8 +16,7 @@
 \usepackage{amsmath,amsfonts,amsthm}     % Math packages
 \usepackage{graphicx}                    % Enable pdflatex
 \usepackage[svgnames]{xcolor}            % Colors by their 'svgnames'
-\usepackage{geometry}
-	\textheight=700px                    % Saving trees ;-)
+\usepackage[a4paper,top=1.2cm,bottom=1.2cm,left=1.5cm,right=1.5cm]{geometry}
 \usepackage{url}
 \usepackage{enumitem}
 \setlist[itemize]{nosep, leftmargin=1.5em}
@@ -35,11 +34,8 @@
 
 %%% Custom sectioning (sectsty package)
 %%% ------------------------------------------------------------
-\usepackage{sectsty}
-
-\sectionfont{%			            % Change font of \section command
-	\usefont{OT1}{phv}{b}{n}%		% bch-b-n: CharterBT-Bold font
-	\sectionrule{0pt}{0pt}{-5pt}{3pt}}
+\setkomafont{section}{\usefont{OT1}{phv}{b}{n}}
+\RedeclareSectionCommand[beforeskip=0.6em,afterskip=0.4em]{section}
 
 %%% Macros
 %%% ------------------------------------------------------------
@@ -48,12 +44,13 @@
 \newcommand{\sepspace}{\vspace*{1em}}		% Vertical space macro
 
 \newcommand{\MyName}[1]{ % Name
-		\Huge \usefont{OT1}{phv}{b}{n} \hfill #1
+		\Huge \usefont{OT1}{phv}{b}{n} #1
 		\par \normalsize \normalfont}
 
 \newcommand{\MySlogan}[1]{ % Slogan (optional)
 		\large \usefont{OT1}{phv}{m}{n}\hfill \textit{#1}
 		\par \normalsize \normalfont}
+\newcommand{\ContactLine}[1]{\small #1\par\normalsize}
 
 \newcommand{\NewPart}[1]{\section*{\uppercase{#1}}}
 
@@ -84,7 +81,7 @@
     \colorbox{Black}{\color{White}#2} \par
     \noindent \textit{#3} \par
     \noindent\hangindent=2em\hangafter=0 \small #4
-    \normalsize \par\vspace{0.3em}
+    \normalsize \par\vspace{0.15em}
 }
 
 %%% Begin Document
@@ -97,98 +94,87 @@
 %\end{wrapfigure}
 
 \MyName{Jørn Bøni Hofstad}
-\MySlogan{Curriculum Vitae}
-
-\sepspace
-
-
-%%% Personal details
-%%% ------------------------------------------------------------
-\NewPart{Personal details}{}
-
-\PersonalEntry{Phone}{+47 94121127}
-\PersonalEntry{Mail}{\url{joboni@proton.me}}
-\PersonalEntry{Citizenship}{Norwegian, Swiss}
-\PersonalEntry{LinkedIn}{\url{https://www.linkedin.com/in/joern-boeni-hofstad}}
-\PersonalEntry{GitHub}{\url{https://github.com/jornbh/}}
+\ContactLine{
+    +47 94121127 \quad
+    \href{mailto:joboni@proton.me}{joboni@proton.me} \quad
+    \href{https://www.linkedin.com/in/joern-boeni-hofstad}{LinkedIn} \quad
+    \href{https://github.com/jornbh/}{GitHub}
+}
+\vspace{0.5em}
 
 
 %% Profile
-\NewPart{Profile}{}{}
-Software engineer with experience developing production software
-across backend systems, cloud infrastructure, developer tools, and
-automated testing. Strong background in Python, Rust, and C++, with
-practical experience contributing to AI-enabled applications,
-LLM-assisted workflows, and reliable cloud services.
+\NewPart{Profile}
+Software engineer experienced in production software, cloud infrastructure
+and developer tools. Strong in Python, Rust and C++, with practical experience
+in AI-enabled applications and reliable cloud services.
 
 
 %%% Skills
 %%% ------------------------------------------------------------
-\NewPart{Skills}{}
-
-\SkillsEntry{Languages}{Norwegian (native), English (fluent),
-Swiss German (fluent spoken), French (A2)}
-
+\NewPart{Skills}
 \SkillsEntry{Programming}{Python, Rust, C++, C, SQL, Bash}
-
-\SkillsEntry{AI \& Data}{LLM applications, AI agents, PostgreSQL,
-SQLAlchemy, tool-execution sandboxing}
-
-\SkillsEntry{Cloud \& DevOps}{Azure Functions, Container Apps,
-Docker, Terraform, Jenkins, GitHub Actions, Azure Pipelines}
-
-\SkillsEntry{Testing \& Monitoring}{pytest, integration testing,
-Grafana, KQL, perf}
+\SkillsEntry{AI \& Data}{LLM applications, AI agents, PostgreSQL, SQLAlchemy}
+\SkillsEntry{Infrastructure}{Azure, Docker, Terraform, Jenkins, GitHub Actions, Azure Pipelines}
+\SkillsEntry{Testing}{pytest, integration testing, Grafana, KQL, perf}
+\SkillsEntry{Languages}{Norwegian (native), English (fluent), Swiss German (spoken), French (A2)}
 
 
 %%% Work experience
 %%% ------------------------------------------------------------
 \NewPart{Work experience}{}
 
+% \WorkEntry{Software Consultant}{2025-present}{Sopra Steria}{
+% \begin{itemize}
+%     \item Develop Python algorithms and infrastructure for automated
+%     trading on the energy futures market, automating dozens of trades daily.
+%     \item Build and deploy serverless and containerized workloads on
+%     Azure using Functions, Container Apps, and Terraform. Maintain
+%     CI/CD pipelines and contribute to automated testing and monitoring.
+%     \item Contributed to a PostgreSQL-backed application for analysing
+%     technology companies, integrating Google's BigQuery Data Agent for
+%     SQL generation; also built Docker and Podman sandboxes for LLM agents
+%     using external tools. The solution was presented at Trondheim Tech Festival.
+% \end{itemize}
+% }
+
 \WorkEntry{Software Consultant}{2025-present}{Sopra Steria}{
 \begin{itemize}
-    \item Develop Python algorithms and infrastructure for automated
-    trading on the energy futures market, automating dozens of trades daily.
-    \item Build and deploy serverless and containerized workloads on
-    Azure using Functions, Container Apps, and Terraform. Maintain
-    CI/CD pipelines and contribute to automated testing and monitoring.
-    \item Contributed to a PostgreSQL-backed web application for
-    analysing technology companies in the Trondheim region, including
-    integration with Google's BigQuery Data Agent for SQL generation
-    and data analysis.
-    \item Developed local Docker and Podman sandboxes for LLM agents
-    executing tasks with external tools. Coordinated with stakeholders
-    and data providers to deliver a production-ready solution presented
-    at Trondheim Tech Festival.
-\end{itemize}
-}
+  \item Built sandboxed LLM-agent development workflows using Docker and
+    Podman, enabling agents to safely execute tasks with external tools. Used
+    when I developed an energy trading solution in Python and the infrastructure and monitoring used to run it.
+  \item Developed a PostgreSQL-backed web application for analysing the growth
+    and development of technology companies in the Trondheim region,
+    integrating Google's BigQuery Data Agent for SQL generation and data
+    analysis.
+  \item Coordinated with external stakeholders and data providers
+to deliver the production-ready application, presented at Trondheim Tech
+Festival. \end{itemize} }
+
 
 \WorkEntry{Software Tester / Test Automation Engineer}{2023-2025}{Nordic Semiconductor}{
 \begin{itemize}
-    \item Developed automated integration tests using Python (pytest)
-    and Bash for nRF programming, firmware-update, and device-management
-    tools.
-    \item Tested software on physical hardware and FPGA-based platforms,
-    collaborating with software and firmware teams to improve product
-    robustness and test coverage.
-    \item Established and maintained Jenkins CI/CD pipelines for
-    automated builds and testing on dedicated hardware rigs, including
-    creating Docker images for the test infrastructure.
+    \item Developed Python (pytest) and Bash integration tests for nRF
+    programming, firmware-update, and device-management tools.
+    \item Tested on physical hardware and FPGA platforms, working with
+    software and firmware teams to improve robustness and test coverage.
+    \item Maintained Jenkins CI/CD pipelines for automated builds and
+    hardware testing, and created Docker images for the test infrastructure.
 \end{itemize}
 }
 
 
 \WorkEntry{Software Developer}{2020-2023}{Nordic Semiconductor}{
 \begin{itemize}
-    \item Developed cross-platform developer tools for Nordic's nRF
-    microcontrollers and SoCs on Windows, macOS, and Linux, primarily
-    using Rust and C++.
+
+
+    \item Developed cross-platform Rust and C++ tools for Nordic's nRF
+    microcontrollers and SoCs on Windows, macOS, and Linux.
     \item Improved CLI startup latency from 0.7 to 0.1 seconds and
     reduced build-tool execution time from 30 to 10 minutes.
-    \item Integrated Python functionality into a Rust-based application,
-    maintained legacy C++ tooling, and developed CI/CD pipelines using
-    Azure Pipelines and Jenkins. Contributed to tools distributed
-    through nRF Connect for VS Code, which has surpassed 200,000 downloads.
+    \item Integrated Python into a Rust application, maintained legacy
+    C++ tools, and built CI/CD pipelines. Contributed to nRF Connect for
+    VS Code tools, now with 200,000+ downloads.
 \end{itemize}
 }
 
