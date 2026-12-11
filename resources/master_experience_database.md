@@ -1,3 +1,5 @@
+Rule: Avoid combining achievements. Preserve the project, purpose, tools and outcome of each achievement if they are combined.
+
 # Master Experience & Skill Database
 
 **Name:** Jørn Bøni Hofstad
@@ -65,11 +67,19 @@
 
 #### Niche — AI & Agentic Workflows
 
-- Built an AI-assisted development workflow using LLMs, implementing sandboxing for agents to ensure safe development and execution with external tools.
+**AI-assisted development (Energy Trading Customer)**
+- Built an LLM-assisted development workflow.
+- Used sandboxed GH copilot agents with Docker/Podman
+  to safely execute external tools.
 
-- Developed a full-stack web application with a PostgreSQL database and an AI agent designed to analyze the growth and development of tech companies in the Trondheim region.
-
-- Coordinated with external stakeholders and multiple data providers, managing access and project priorities to deliver a production-ready solution presented at the Trondheim Tech Festival.
+**AI-assisted development (Trondheim Tech Festival)**
+- Used sandboxed agents during development.
+- Developed a PostgreSQL-backed web application
+  for analysing technology companies.
+- Integrated Google BigQuery Data Agent as the
+  final agent for SQL generation and data analysis.
+- Coordinated external stakeholders and data
+  providers to deliver the production-ready solution.
 
 #### Niche — Data Engineering & Observability
 
@@ -119,7 +129,7 @@
 
 - Developed and tested cross-platform developer tools for Windows, macOS, and Linux targeting nRF MCUs and nRF54-series SoCs.
 
-- Worked primarily with multithreaded Rust, C++, and C, focusing on code readability, stable developer experience, and meeting strict performance criteria.
+- Worked primarily with multithreaded Rust, C++, and C, focusing on code readability, stable developer experience, and meeting strict performance criteria. Used as a part of the nRF Connect program, and the nRF connect for VSCode extension, downloaded more than 200K times.
 
 - Tooling capabilities included enumerating devices, flashing firmware, bundling toolchains, and manipulating microcontroller memory.
 
@@ -170,7 +180,7 @@
 ## Extracurricular & Other Experience
 
 - **Social Committee Member (Nordic Semiconductor, 2022–present):** Organized and hosted internal company social events, board game nights, and social gatherings.
- 
+
 ## Coursework & Academic Foundations (Selective / Role-Specific)
 
 *Use only when relevant to target domains (e.g., robotics, control systems, embedded/real-time systems, or algorithms/performance).*
