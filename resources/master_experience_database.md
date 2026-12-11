@@ -1,3 +1,5 @@
+Rule: Avoid combining achievements. Preserve the project, purpose, tools and outcome of each achievement if they are combined.
+
 # Master Experience & Skill Database
 
 **Name:** Jørn Bøni Hofstad
@@ -127,7 +129,7 @@
 
 - Developed and tested cross-platform developer tools for Windows, macOS, and Linux targeting nRF MCUs and nRF54-series SoCs.
 
-- Worked primarily with multithreaded Rust, C++, and C, focusing on code readability, stable developer experience, and meeting strict performance criteria. Used as a part of the nRF Connect program, and the nRF connect for VSCode extension, downloaded more than 200K times. 
+- Worked primarily with multithreaded Rust, C++, and C, focusing on code readability, stable developer experience, and meeting strict performance criteria. Used as a part of the nRF Connect program, and the nRF connect for VSCode extension, downloaded more than 200K times.
 
 - Tooling capabilities included enumerating devices, flashing firmware, bundling toolchains, and manipulating microcontroller memory.
 
@@ -178,7 +180,7 @@
 ## Extracurricular & Other Experience
 
 - **Social Committee Member (Nordic Semiconductor, 2022–present):** Organized and hosted internal company social events, board game nights, and social gatherings.
- 
+
 ## Coursework & Academic Foundations (Selective / Role-Specific)
 
 *Use only when relevant to target domains (e.g., robotics, control systems, embedded/real-time systems, or algorithms/performance).*
