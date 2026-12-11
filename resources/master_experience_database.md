@@ -1,4 +1,6 @@
 Rule: Avoid combining achievements. Preserve the project, purpose, tools and outcome of each achievement if they are combined.
+Rule: The output should be a latex file, on the same format as the example (if provided)
+Rule: Double parenthesis with product names are added at the end of some lines. They are there for context to make reasoning a bit easier. Skip mentioning those, unless directly relevant
 
 # Master Experience & Skill Database
 
@@ -72,7 +74,7 @@ Rule: Avoid combining achievements. Preserve the project, purpose, tools and out
 - Used sandboxed GH copilot agents with Docker/Podman
   to safely execute external tools.
 
-**AI-assisted development (Trondheim Tech Festival)**
+**AI-assisted development (Trondheim Tech Port)**
 - Used sandboxed agents during development.
 - Developed a PostgreSQL-backed web application
   for analysing technology companies.
@@ -89,35 +91,37 @@ Rule: Avoid combining achievements. Preserve the project, purpose, tools and out
 
 - Authored technical documentation and provided active mentoring and knowledge transfer across the team.
 
+- Built data ingestion pipelines to populate database tables for Trondheim Tech Port, using nodejs ingestion pipelines and Google Cloud jobs to ensure reliable data intake.
+
 ### Nordic Semiconductor — Test Automation Engineer / Software Tester (2023–2025)
 
 #### Core / Base Responsibilities
 
-- Developed automated integration and unit tests for Nordic Semiconductor’s programming tools for the nRF series of System-on-Chips (SoCs) and microcontrollers (MCUs).
+- Developed automated integration and unit tests for Nordic Semiconductor’s programming tools for the nRF series of System-on-Chips ((SoCs: nRF54H, nRF54L, nRF53 )) and microcontrollers ((MCUs: nRF52)).
 
 - Built test suites on top of Nordic's internal test automation framework using `pytest` in Python and Bash.
 
-- Tested firmware-update (DFU), device programming, memory manipulation, and device-management tools.
+- Tested firmware-update (DFU), device programming, memory manipulation, and device-management tools. ((nrfutil-device))
 
 - Tracked functionality delivered to SW R&D teams using Jira and documented workflows in Confluence.
 
 #### Niche — Hardware, FPGA & Hardware-in-the-Loop (HIL)
 
-- Tested device programming and enumeration on physical hardware platforms and FPGA-based platforms used for prototyping unreleased hardware (including nRF series Bluetooth RF functionality).
+- Tested device programming and enumeration on physical hardware platforms and FPGA-based platforms used for prototyping unreleased hardware (including nRF series Bluetooth RF functionality). ((nrfutil-device))
 
-- Configured bare-metal test environments required when deterministic USB communication was needed.
+- Configured bare-metal test environments required when deterministic USB communication was needed. ((nrfutil-device))
 
-- Worked in close collaboration with software engineering teams and secure-domain firmware development teams to verify host-to-microcontroller interfaces.
+- Worked in close collaboration with software engineering teams and secure-domain firmware development teams to verify host-to-microcontroller interfaces. ((nrfutil-device))
 
 #### Niche — Build Systems & Package Registries
 
 - Resolved package dependency issues within the Rust Cargo build system.
 
-- Created an internal package registry allowing developers inside Nordic Semiconductor to consume internal tool builds reliably.
+- Created an internal package registry allowing developers inside Nordic Semiconductor to consume internal tool builds reliably. ((In Artifactory))
 
 #### Niche — CI/CD & Infrastructure
 
-- Established a Jenkins-based CI/CD system connected directly to dedicated hardware test rigs and FPGAs for automated building and testing.
+- Established a Jenkins-based CI/CD system connected directly to dedicated hardware test rigs and FPGAs for automated building and testing. ((nRF boards were connected to the test rig, nrfutil-device was the SUT))
 
 - Created custom Docker container images to provide repeatable Jenkins test runner nodes controlling the FPGAs.
 
@@ -129,21 +133,21 @@ Rule: Avoid combining achievements. Preserve the project, purpose, tools and out
 
 - Developed and tested cross-platform developer tools for Windows, macOS, and Linux targeting nRF MCUs and nRF54-series SoCs.
 
-- Worked primarily with multithreaded Rust, C++, and C, focusing on code readability, stable developer experience, and meeting strict performance criteria. Used as a part of the nRF Connect program, and the nRF connect for VSCode extension, downloaded more than 200K times.
+- Worked primarily with multithreaded Rust, C++, and C, focusing on code readability, stable developer experience, and meeting strict performance criteria. Used as a part of the nRF Connect program, and the nRF connect for VSCode extension, downloaded more than 200K times. ((nrfutil-device, nrfutil-toolchain-manager and output of nrfutil-toolchain-bundler are parts of the extension))
 
-- Tooling capabilities included enumerating devices, flashing firmware, bundling toolchains, and manipulating microcontroller memory.
+- Tooling capabilities included enumerating devices, flashing firmware, bundling toolchains, and manipulating microcontroller memory. ((nrfutil-device))
 
 #### High-Impact / Quantitative Performance Metrics
 
-- Profiled CLI tools using `perf` and benchmarking to optimize user-input handling, reducing startup latency from **0.7s (0.5s) to 0.1s**.
+- Profiled CLI tools using `perf` and benchmarking to optimize user-input handling, reducing startup latency from **0.7s (0.5s) to 0.1s**. ((nrfutil-completion))
 
-- Optimized execution time of build/tooling utilities, cutting runtime down from **30 minutes to 10 minutes**.
+- Optimized execution time of build/tooling utilities, cutting runtime down from **30 minutes to 10 minutes**. ((nrfutil-toolchain-bundler))
 
-- Optimized binary size for a power-estimation system in a cross-functional initiative, **halving its total size**.
+- Optimized binary size for a power-estimation system in a cross-functional initiative, **halving its total size**. (nrfutil-npm, and (nrfutil-completion))
 
 #### Niche — Interoperability & Legacy Code
 
-- Contributed to a multi-team project integrating a portable Python installation into a Rust-based toolchain application and package manager.
+- Contributed to a multi-team project integrating a portable Python installation into a Rust-based toolchain application and package manager. ((nrfutil-npm))
 
 - Maintained and debugged multiprocess legacy C++ software utilities (e.g., `nrfjprog`).
 
