@@ -119,7 +119,7 @@
 
 - Developed and tested cross-platform developer tools for Windows, macOS, and Linux targeting nRF MCUs and nRF54-series SoCs.
 
-- Worked primarily with multithreaded Rust, C++, and C, focusing on code readability, stable developer experience, and meeting strict performance criteria.
+- Worked primarily with multithreaded Rust, C++, and C, focusing on code readability, stable developer experience, and meeting strict performance criteria. Used as a part of the nRF Connect program, and the nRF connect for VSCode extension, downloaded more than 200K times. 
 
 - Tooling capabilities included enumerating devices, flashing firmware, bundling toolchains, and manipulating microcontroller memory.
 
