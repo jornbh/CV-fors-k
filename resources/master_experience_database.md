@@ -65,11 +65,19 @@
 
 #### Niche — AI & Agentic Workflows
 
-- Built an AI-assisted development workflow using LLMs, implementing sandboxing for agents to ensure safe development and execution with external tools.
+**AI-assisted development (Energy Trading Customer)**
+- Built an LLM-assisted development workflow.
+- Used sandboxed GH copilot agents with Docker/Podman
+  to safely execute external tools.
 
-- Developed a full-stack web application with a PostgreSQL database and an AI agent designed to analyze the growth and development of tech companies in the Trondheim region.
-
-- Coordinated with external stakeholders and multiple data providers, managing access and project priorities to deliver a production-ready solution presented at the Trondheim Tech Festival.
+**AI-assisted development (Trondheim Tech Festival)**
+- Used sandboxed agents during development.
+- Developed a PostgreSQL-backed web application
+  for analysing technology companies.
+- Integrated Google BigQuery Data Agent as the
+  final agent for SQL generation and data analysis.
+- Coordinated external stakeholders and data
+  providers to deliver the production-ready solution.
 
 #### Niche — Data Engineering & Observability
 
